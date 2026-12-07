@@ -5,13 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - name: Build Android SO
         run: |
+          sed -i 's/STATIC/SHARED/g' CMakeLists.txt
           cmake -B build \
             -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=arm64-v8a \
-            -DANDROID_PLATFORM=android-28 \
-            -DBUILD_SHARED_LIBS=ON
+            -DANDROID_PLATFORM=android-28
           cmake --build build
       - uses: actions/upload-artifact@v4
         with:
